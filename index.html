@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="A gentle interactive garden for expressing how you feel.">
+  <title>Digital Mood Garden — let your feelings bloom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-mood="calm">
+  <a class="skip-link" href="#garden">Skip to your garden</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Digital Mood Garden home">
+      <span class="brand-mark" aria-hidden="true">✿</span>
+      <span>little by little<span class="brand-sub">DIGITAL MOOD GARDEN</span></span>
+    </a>
+    <a class="header-note" href="#how-it-works">A small space to feel</a>
+  </header>
+
+  <main id="top">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow"><span class="eyebrow-line"></span> YOUR FEELINGS, IN FULL BLOOM</div>
+      <h1 id="page-title">Whatever you feel,<br><em>let it grow.</em></h1>
+      <p class="intro-copy">A quiet corner of the internet to check in with yourself.<br class="desktop-break"> Choose a feeling and see what your little garden becomes.</p>
+    </section>
+
+    <section class="mood-panel" aria-labelledby="mood-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 / CHECK IN</p>
+          <h2 id="mood-heading">How are you feeling today?</h2>
+        </div>
+        <p class="micro-copy">There is no wrong answer.</p>
+      </div>
+      <div class="mood-options" role="group" aria-label="Choose your mood">
+        <button class="mood-button" type="button" data-mood-choice="happy" aria-pressed="false"><span class="mood-emoji" aria-hidden="true">☀️</span><span>Happy</span></button>
+        <button class="mood-button" type="button" data-mood-choice="sad" aria-pressed="false"><span class="mood-emoji" aria-hidden="true">🌧️</span><span>Sad</span></button>
+        <button class="mood-button is-selected" type="button" data-mood-choice="calm" aria-pressed="true"><span class="mood-emoji" aria-hidden="true">🍃</span><span>Calm</span></button>
+        <button class="mood-button" type="button" data-mood-choice="anxious" aria-pressed="false"><span class="mood-emoji" aria-hidden="true">🌫️</span><span>Anxious</span></button>
+        <button class="mood-button" type="button" data-mood-choice="excited" aria-pressed="false"><span class="mood-emoji" aria-hidden="true">✨</span><span>Excited</span></button>
+      </div>
+    </section>
+
+    <section class="garden-section" id="garden" aria-labelledby="garden-title">
+      <div class="garden-topline">
+        <div>
+          <p class="eyebrow">02 / YOUR INNER LANDSCAPE</p>
+          <h2 id="garden-title">A garden for <span id="mood-name">calm</span>.</h2>
+        </div>
+        <div class="garden-count" aria-live="polite"><span id="flower-count">3</span><span> blooms growing</span></div>
+      </div>
+
+      <div class="garden" id="garden-canvas" aria-label="Your calm garden">
+        <div class="sun-glow" aria-hidden="true"></div>
+        <div class="garden-hill hill-back" aria-hidden="true"></div>
+        <div class="garden-hill hill-front" aria-hidden="true"></div>
+        <div class="garden-message" aria-live="polite">
+          <span class="message-sparkle" aria-hidden="true">✧</span>
+          <p id="mood-message">Take a breath. You are allowed to move at your own pace.</p>
+        </div>
+        <div class="flower-layer" id="flower-layer" aria-label="Garden flowers"></div>
+        <div class="garden-ground" aria-hidden="true"></div>
+      </div>
+
+      <div class="garden-controls">
+        <p class="gentle-prompt"><span aria-hidden="true">✳</span> Give your garden a little more love.</p>
+        <div class="control-buttons">
+          <button class="button button-primary" id="grow-button" type="button"><span aria-hidden="true">＋</span> Grow a flower</button>
+          <button class="button button-quiet" id="reset-button" type="button">Start a new garden <span aria-hidden="true">↻</span></button>
+        </div>
+      </div>
+      <p class="flower-hint">You can also select any flower in the garden to give it a little care.</p>
+      <p class="status-message" id="status-message" role="status" aria-live="polite">Your garden is ready to grow.</p>
+    </section>
+
+    <section class="reflection" id="how-it-works">
+      <div class="reflection-icon" aria-hidden="true">❀</div>
+      <div>
+        <p class="eyebrow">A LITTLE REMINDER</p>
+        <h2>Every feeling belongs here.</h2>
+        <p>Your garden doesn't need to look a certain way. Choose a mood, nurture a bloom, or begin again. This is your space, and you can tend to it in whatever way feels right.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Made with care, one bloom at a time.</span>
+    <span>DIGITAL MOOD GARDEN <span aria-hidden="true">✿</span> 2026</span>
+  </footer>
+</body>
+</html>
