@@ -1,0 +1,151 @@
+/* DIGITAL MOOD GARDEN
+   Visual system: botanical colors, calm typography, and responsive composition. */
+:root {
+  --ink: #34463d;
+  --muted: #5f7066;
+  --paper: #f7f5ef;
+  --panel: rgba(255,255,255,.78);
+  --accent: #668b72;
+  --accent-dark: #456c54;
+  --sky: #e8f0e7;
+  --hill: #b9d0b6;
+  --hill-dark: #8eae91;
+  --shadow: 0 18px 50px rgba(59,79,64,.09);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink); background:
+    radial-gradient(ellipse at 10% 0%, rgba(231,218,196,.38), transparent 36rem),
+    var(--paper);
+  font-family: "DM Sans", sans-serif; line-height: 1.55;
+}
+button, a { font: inherit; }
+button:focus-visible, a:focus-visible {
+  outline: 3px solid #80522f; outline-offset: 4px;
+}
+.skip-link {
+  position:absolute; top:-60px; left:1rem; background:#fff; color:#26382e;
+  padding:.7rem 1rem; z-index:20; border-radius:8px;
+}
+.skip-link:focus { top:1rem; }
+.site-header {
+  max-width:1160px; margin:auto; padding:28px 34px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.brand { display:flex; align-items:center; gap:11px; color:var(--ink); text-decoration:none; font-weight:700; letter-spacing:-.03em; }
+.brand-mark { display:grid; place-items:center; width:42px; height:42px; border-radius:50%; color:#fff; background:var(--accent-dark); font-size:25px; }
+.brand-sub { display:block; font-size:9px; letter-spacing:.16em; color:var(--muted); font-weight:700; }
+.header-note { color:var(--muted); text-decoration:none; font-size:13px; }
+main { max-width:1040px; margin:0 auto; padding:20px 34px 80px; }
+.intro { text-align:center; padding:43px 0 45px; }
+.eyebrow { color:var(--accent-dark); font-size:10px; font-weight:700; letter-spacing:.19em; margin:0 0 12px; }
+.intro .eyebrow { display:flex; align-items:center; justify-content:center; gap:10px; }
+.eyebrow-line { width:24px; height:1px; background:var(--accent-dark); }
+h1,h2 { font-family:"Playfair Display", Georgia, serif; font-weight:500; letter-spacing:-.035em; }
+h1 { font-size:clamp(46px,7vw,76px); line-height:1.04; margin:0; }
+h1 em { color:var(--accent-dark); font-weight:500; }
+.intro-copy { color:var(--muted); font-size:15px; margin:20px 0 0; }
+.mood-panel { background:var(--panel); border:1px solid rgba(104,132,109,.2); border-radius:22px; padding:26px 30px 28px; box-shadow:var(--shadow); }
+.section-heading,.garden-topline { display:flex; justify-content:space-between; align-items:end; gap:20px; }
+.section-heading h2,.garden-topline h2 { font-size:27px; margin:0; }
+.micro-copy { color:var(--muted); font-size:12px; margin:0 0 5px; }
+.mood-options { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin-top:23px; }
+.mood-button {
+  cursor:pointer; border:1px solid #dce3d9; border-radius:14px; background:#fbfcf8;
+  color:var(--ink); min-height:82px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:6px; font-size:13px; font-weight:600;
+  transition:transform .2s,border-color .2s,background .2s,box-shadow .2s;
+}
+.mood-button:hover { transform:translateY(-3px); border-color:var(--accent-dark); }
+.mood-button.is-selected { background:#edf4eb; border-color:var(--accent-dark); box-shadow:inset 0 0 0 1px var(--accent-dark); }
+.mood-emoji { font-size:23px; }
+.garden-section { margin-top:48px; }
+.garden-topline { margin-bottom:17px; }
+.garden-topline h2 { font-size:27px; }
+.garden-count { color:var(--muted); font-size:12px; padding-bottom:5px; }
+.garden-count span:first-child { color:var(--accent-dark); font-size:17px; font-weight:700; }
+.garden {
+  position:relative; height:365px; overflow:hidden; border-radius:22px; isolation:isolate;
+  background:var(--sky); box-shadow:var(--shadow); transition:background .7s ease;
+}
+.sun-glow { position:absolute; width:230px; height:230px; border-radius:50%; background:rgba(255,255,255,.42); top:-105px; right:13%; filter:blur(2px); }
+.garden-hill { position:absolute; width:125%; left:-12%; border-radius:50% 50% 0 0; transition:background .7s ease; }
+.hill-back { height:190px; bottom:28px; background:var(--hill); transform:rotate(-4deg); }
+.hill-front { height:155px; bottom:-45px; background:var(--hill-dark); transform:rotate(3deg); }
+.garden-ground { position:absolute; height:45px; bottom:0; left:0; right:0; background:rgba(55,91,63,.2); }
+.garden-message { position:absolute; z-index:2; top:35px; left:50%; transform:translateX(-50%); width:min(390px,80%); text-align:center; color:#344f3d; pointer-events:none; }
+.garden-message p { margin:4px 0; font-family:"Playfair Display",serif; font-size:clamp(17px,2.5vw,21px); }
+.message-sparkle { font-size:19px; }
+.flower-layer { position:absolute; inset:0; z-index:3; }
+.flower {
+  position:absolute; bottom:var(--bottom); left:var(--left); font-size:var(--size);
+  line-height:1; padding:4px; border:0; border-radius:50%; background:transparent;
+  cursor:pointer; transform-origin:bottom center;
+  animation:bloom .8s cubic-bezier(.2,.8,.2,1) both;
+  filter:drop-shadow(0 3px 2px rgba(52,70,61,.12));
+  min-width:44px; min-height:48px;
+}
+.flower:hover { transform:scale(1.14); }
+.flower:focus-visible { outline:3px solid #344f3d; outline-offset:1px; background:rgba(255,255,255,.4); }
+.flower.is-loved { animation:lovely-bloom .55s ease both; }
+@keyframes bloom { 0% { opacity:0; transform:scale(.1) rotate(-18deg); } 70% { transform:scale(1.13) rotate(4deg); } 100% { opacity:1; transform:scale(1) rotate(0); } }
+@keyframes lovely-bloom { 0% { transform:scale(1); } 45% { transform:scale(1.35) rotate(8deg); } 100% { transform:scale(1.12); } }
+.garden-controls { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 2px 0; }
+.gentle-prompt { margin:0; color:var(--muted); font-size:13px; }
+.gentle-prompt span { color:var(--accent-dark); margin-right:6px; }
+.control-buttons { display:flex; gap:10px; flex-wrap:wrap; }
+.button { border:0; border-radius:999px; padding:12px 18px; font-size:12px; font-weight:700; cursor:pointer; transition:transform .2s,filter .2s,background .2s; min-height:44px; }
+.button:hover { transform:translateY(-2px); filter:brightness(.97); }
+.button-primary { color:#fff; background:var(--accent-dark); box-shadow:0 5px 15px rgba(69,108,84,.2); }
+.button-quiet { color:#46584d; background:transparent; border:1px solid #cbd6ca; }
+.flower-hint { color:var(--muted); font-size:11px; margin:12px 2px 0; }
+.status-message { min-height:19px; margin:5px 2px 0; color:#46584d; font-size:11px; }
+.reflection { display:flex; align-items:flex-start; gap:22px; margin:70px auto 0; max-width:720px; padding:28px 32px; border-top:1px solid #dfe5dc; border-bottom:1px solid #dfe5dc; }
+.reflection-icon { color:var(--accent-dark); font-size:36px; line-height:1; }
+.reflection h2 { font-size:26px; margin:0 0 8px; }
+.reflection p:last-child { color:var(--muted); font-size:13px; margin:0; max-width:620px; }
+.site-footer { max-width:1160px; margin:auto; padding:24px 34px 34px; display:flex; justify-content:space-between; gap:15px; color:#5f7066; font-size:10px; letter-spacing:.06em; }
+.site-footer span:last-child { font-weight:700; letter-spacing:.13em; }
+
+/* Each mood changes the atmosphere, landscape, and flower palette. */
+body[data-mood="happy"] { --accent:#a66d2c; --accent-dark:#80501f; --sky:#fff0cf; --hill:#e9c77e; --hill-dark:#c7a65d; }
+body[data-mood="sad"] { --accent:#526f8c; --accent-dark:#3f5d79; --sky:#e1ebf3; --hill:#a9c1d2; --hill-dark:#7f9eb5; }
+body[data-mood="calm"] { --accent:#668b72; --accent-dark:#456c54; --sky:#e8f0e7; --hill:#b9d0b6; --hill-dark:#8eae91; }
+body[data-mood="anxious"] { --accent:#75677c; --accent-dark:#5e5065; --sky:#ece8ef; --hill:#c7bdce; --hill-dark:#a99bb3; }
+body[data-mood="excited"] { --accent:#a95772; --accent-dark:#8d3f5b; --sky:#fce5e9; --hill:#e9b1c1; --hill-dark:#cf8da4; }
+
+@media (max-width:650px) {
+  .site-header { padding:18px 20px; }
+  .header-note { font-size:11px; }
+  main { padding:12px 18px 55px; }
+  .intro { padding:42px 0 35px; }
+  .intro-copy { font-size:13px; }
+  .desktop-break { display:none; }
+  .mood-panel { padding:21px 16px; border-radius:18px; }
+  .section-heading { align-items:flex-start; flex-direction:column; gap:5px; }
+  .section-heading h2,.garden-topline h2 { font-size:23px; }
+  .mood-options { grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; }
+  .mood-button { min-height:72px; border-radius:11px; font-size:10px; gap:4px; padding:4px 1px; }
+  .mood-emoji { font-size:19px; }
+  .garden-section { margin-top:38px; }
+  .garden { height:330px; border-radius:17px; }
+  .garden-topline { align-items:flex-start; }
+  .garden-count { font-size:10px; white-space:nowrap; }
+  .garden-message { top:27px; width:84%; }
+  .garden-message p { font-size:17px; }
+  .garden-controls { align-items:flex-start; flex-direction:column; }
+  .control-buttons { width:100%; }
+  .button { flex:1; padding:12px 11px; font-size:11px; }
+  .reflection { margin-top:48px; padding:24px 8px; gap:15px; }
+  .reflection h2 { font-size:23px; }
+  .site-footer { padding:20px; flex-direction:column; font-size:9px; }
+}
+@media (max-width:370px) {
+  .mood-options { gap:4px; }
+  .mood-button { font-size:9px; }
+  .mood-emoji { font-size:17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}
